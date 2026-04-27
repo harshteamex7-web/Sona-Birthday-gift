@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sona ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #ffe6f0, #fff0f5);
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 20px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.active {
+  display: flex;
+}
+
+h1 {
+  color: #ff3366;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #555;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff1a4d;
+  transform: scale(1.05);
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.quiz-option {
+  margin: 10px;
+  padding: 10px;
+  background: #ffe6eb;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.fade-text {
+  animation: fadeIn 2s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  color: red;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+
+/* Confetti canvas */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Happy Birthday My Love Sona ❤️</h1>
+  <p>You are the most beautiful part of my life... today is all about you 💕</p>
+  <button onclick="nextPage(2)">Start the Surprise 🎁</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>Our Beautiful 1 Year Journey 💕</h1>
+  <p>It's been 1 year of our relationship, and every moment has been magical.</p>
+  <p>From our laughter to our deep talks, every memory is special.</p>
+  <p>We’ve built something so pure, so strong, and so full of love.</p>
+  <button onclick="nextPage(3)">Next ❤️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Our Haseen Pal ✨</h1>
+
+  <div class="card">First Meet 💫 - The moment everything started</div>
+  <div class="card">First Laugh 😄 - When we couldn’t stop smiling</div>
+  <div class="card">Long Talks 🌙 - Nights we never wanted to end</div>
+  <div class="card">Special Day ❤️ - The day you became mine</div>
+
+  <button onclick="nextPage(4)">Next 💖</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1>How Well Do You Know Our Love? 💘</h1>
+
+  <p>When did we first meet?</p>
+  <div class="quiz-option" onclick="answer()">The perfect day 💕</div>
+
+  <p>Who says "I love you" more?</p>
+  <div class="quiz-option" onclick="answer()">Both of us 😍</div>
+
+  <p>Who misses more?</p>
+  <div class="quiz-option" onclick="answer()">Me obviously ❤️</div>
+
+  <h3 id="result"></h3>
+
+  <button onclick="nextPage(5)">Next 💞</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <h1>For You, Sona 💖</h1>
+
+  <p class="fade-text">You are the best thing that ever happened to me</p>
+  <p class="fade-text">Every moment with you feels magical</p>
+  <p class="fade-text">I’m lucky to have you in my life</p>
+  <p class="fade-text">You are my happiness, my love, my everything ❤️</p>
+
+  <button onclick="nextPage(6)">Final Surprise 🎉</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+  <h1>I Love You Sona ❤️ Forever</h1>
+  <p>
+    I promise to stand by your side in every moment of life.
+    Our journey has just begun, and I want forever with you.
+  </p>
+</div>
+
+<script>
+// Page navigation
+function nextPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + page).classList.add('active');
+}
+
+// Quiz
+function answer() {
+  document.getElementById('result').innerText = "You know us perfectly ❤️";
+}
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}, 500);
+
+// Confetti
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+for (let i = 0; i < 150; i++) {
+  confetti.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 6,
+    d: Math.random() * 50
+  });
+}
+
+function drawConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#ff4d6d";
+
+  confetti.forEach(c => {
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  updateConfetti();
+}
+
+function updateConfetti() {
+  confetti.forEach(c => {
+    c.y += 2;
+    if (c.y > canvas.height) {
+      c.y = 0;
+    }
+  });
+}
+
+setInterval(drawConfetti, 30);
+</script>
+
+</body>
+</html>
